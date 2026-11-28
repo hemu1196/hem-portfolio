@@ -1558,6 +1558,92 @@ footer {
   }
 }
 
+
+/* ══════════ HERO PROFILE — RING PORTRAIT ══════════ */
+.pp-stage{position:relative;width:100%;max-width:440px;aspect-ratio:1/1.12;margin:0 auto;display:flex;align-items:center;justify-content:center;}
+.pp-orbit{position:absolute;left:50%;top:46%;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;border:1px solid rgba(13,61,58,.10);}
+.pp-orbit.o1{width:102%;aspect-ratio:1;}
+.pp-orbit.o2{width:90%;aspect-ratio:1;border-color:rgba(13,61,58,.14);}
+.pp-orbit.o2::after{content:"";position:absolute;top:8%;right:6%;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(201,146,58,.18);}
+.pp-orbit.o1::after{content:"";position:absolute;bottom:12%;left:3%;width:7px;height:7px;border-radius:50%;background:var(--teal3);opacity:.6;}
+.pp-spin{position:absolute;left:50%;top:46%;width:102%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;animation:pp-rot 28s linear infinite;pointer-events:none;}
+.pp-spin::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(201,146,58,.45);-webkit-mask:conic-gradient(#000 0 25%,transparent 25% 100%);mask:conic-gradient(#000 0 25%,transparent 25% 100%);}
+@keyframes pp-rot{to{transform:translate(-50%,-50%) rotate(360deg);}}
+.pp-glow{position:absolute;left:50%;top:46%;width:84%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(30,122,114,.28) 0%,rgba(30,122,114,.10) 55%,transparent 72%);filter:blur(26px);pointer-events:none;}
+.pp-ring{position:absolute;left:50%;top:46%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:conic-gradient(from 210deg,var(--teal) 0%,var(--teal3) 45%,var(--teal2) 70%,var(--teal) 100%);
+  box-shadow:0 22px 60px rgba(13,61,58,.28),0 0 0 8px rgba(30,122,114,.07);
+  display:flex;align-items:center;justify-content:center;animation:pp-float 6s ease-in-out infinite;}
+@keyframes pp-float{0%,100%{transform:translate(-50%,-50%);}50%{transform:translate(-50%,calc(-50% - 8px));}}
+.pp-photo{width:82%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--ivory2);
+  box-shadow:inset 0 0 0 5px var(--ivory),0 0 0 1px rgba(255,255,255,.2);position:relative;}
+.pp-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;transition:transform .8s ease;}
+.pp-ring:hover .pp-photo img{transform:scale(1.05);}
+.pp-chip{position:absolute;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border:1px solid var(--border);border-radius:14px;padding:9px 14px;box-shadow:var(--shadow-md);z-index:3;animation:pp-bob 5s ease-in-out infinite;}
+.pp-chip i{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-style:normal;background:var(--teal);color:var(--gold2);}
+.pp-chip b{display:block;font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1;color:var(--teal);font-weight:700;}
+.pp-chip small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);font-weight:700;margin-top:2px;}
+.pp-chip.c1{top:9%;left:-2%;}
+.pp-chip.c2{top:44%;right:-6%;animation-delay:-1.6s;}
+.pp-chip.c3{bottom:15%;left:2%;animation-delay:-3.2s;}
+.pp-chip.c2 i{background:var(--gold);color:var(--white);}
+@keyframes pp-bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+.pp-caption{position:absolute;left:0;right:0;bottom:0;text-align:center;}
+.pp-caption strong{display:block;font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--teal);font-weight:700;letter-spacing:-.3px;}
+.pp-caption strong em{color:var(--gold);font-style:italic;}
+.pp-caption span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);font-weight:700;}
+@media (max-width:1000px){.pp-stage{max-width:340px;}.pp-chip.c2{right:-2%;}.pp-chip.c1{left:0;}}
+@media (max-width:420px){.pp-chip{padding:7px 10px;}.pp-chip i{width:24px;height:24px;font-size:11px;}.pp-chip b{font-size:16px;}.pp-caption strong{font-size:22px;}}
+@media (prefers-reduced-motion:reduce){.pp-ring,.pp-chip,.pp-spin{animation:none;}}
+
+/* mobile layout safety for hero */
+.hero>*{min-width:0;}
+.hero-stats{flex-wrap:wrap;}
+@media (max-width:1000px){
+  .hero{grid-template-columns:minmax(0,1fr);}
+  .hero-right{width:100%;max-width:340px;margin:0 auto;order:-1;}
+  .hero-actions .btn{flex:1 1 auto;justify-content:center;}
+}
+
+/* ══════════ MODE SWITCH ══════════ */
+.mode-switch{position:relative;display:grid;grid-template-columns:1fr 1fr;width:max-content;margin:0 auto 22px;padding:5px;border-radius:999px;background:var(--ivory2);border:1px solid var(--border);box-shadow:inset 0 1px 3px rgba(13,61,58,.08);z-index:5;}
+.mode-btn{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;cursor:pointer;padding:10px 20px;border-radius:999px;font:700 13px 'Cabinet Grotesk',sans-serif;letter-spacing:.03em;color:var(--text3);transition:color .3s;white-space:nowrap;}
+.mode-btn[aria-selected="true"]{color:var(--ivory);}
+.mode-thumb{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:linear-gradient(135deg,var(--teal),var(--teal3));box-shadow:0 6px 16px rgba(13,61,58,.3);transition:transform .45s cubic-bezier(.65,0,.35,1),width .45s;}
+.mode-switch[data-mode="pro"] .mode-thumb{transform:translateX(100%);}
+.mode-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.mode-pane{animation:paneIn .6s cubic-bezier(.2,.7,.2,1) both;}
+.mode-pane[hidden]{display:none;}
+@keyframes paneIn{from{opacity:0;transform:translateY(16px) scale(.97);}to{opacity:1;transform:none;}}
+#heroBadgeText,.hero-role{transition:opacity .25s;}
+.is-swapping #heroBadgeText,.is-swapping .hero-role{opacity:0;}
+
+/* ══════════ PROFESSIONAL POLISH ══════════ */
+::selection{background:var(--teal);color:var(--ivory);}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+.hero{background-image:linear-gradient(rgba(13,61,58,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(13,61,58,.035) 1px,transparent 1px);background-size:44px 44px;background-position:center top;}
+.hero-name{background:linear-gradient(180deg,var(--teal) 30%,var(--teal2));-webkit-background-clip:text;background-clip:text;}
+.hero-name em{position:relative;}
+.hero-name em::after{content:"";position:absolute;left:2px;bottom:-6px;width:120px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),transparent);}
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px;}
+.hero-stat{padding-left:14px;border-left:2px solid var(--gold-lt);transition:border-color .3s,transform .3s;}
+.hero-stat:hover{border-color:var(--gold);transform:translateY(-3px);}
+.stat-number{font-size:34px;}
+nav .nav-links a:not(.nav-hire){position:relative;}
+nav .nav-links a:not(.nav-hire)::after{content:"";position:absolute;left:16px;right:16px;bottom:4px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+nav .nav-links a:not(.nav-hire):hover::after,nav .nav-links a.active::after{transform:scaleX(1);}
+.section-tag{letter-spacing:.18em;}
+.section-heading{letter-spacing:-.5px;}
+.project-card,.ach-card,.cert-card,.sg-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;}
+.project-card:hover,.ach-card:hover,.cert-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(201,146,58,.55);}
+.social-link{transition:transform .25s,box-shadow .25s;}
+.social-link:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+.btn-teal{background:linear-gradient(135deg,var(--teal),var(--teal2));}
+@media (max-width:1000px){.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:420px){.mode-btn{padding:9px 14px;font-size:12px;}}
+@media (prefers-reduced-motion:reduce){.mode-pane,.mode-thumb{animation:none;transition:none;}}
+@media (max-width:1000px){.mode-pane[data-pane="student"] .idc-stage{height:650px;}}
 </style>
 </head>
 <body>
@@ -1584,9 +1670,9 @@ footer {
 <!-- ══════════ HERO ══════════ -->
 <section class="hero" id="home">
   <div class="hero-left">
-    <div class="hero-badge">
+    <div class="hero-badge" id="heroBadge">
       <span class="badge-dot"></span>
-      Open to Opportunities · Graduating June 2028
+      <span id="heroBadgeText">Open to Opportunities · Graduating June 2028</span>
     </div>
 
     <h1 class="hero-name">
@@ -1712,40 +1798,53 @@ footer {
     </div>
   </div>
 
-  <!-- ID-CARD HERO VISUAL -->
-  <!-- ID-CARD HERO VISUAL -->
+  <!-- PROFILE VISUAL: Student (ID card) | Professional (ring portrait) -->
   <div class="hero-right">
+    <div class="mode-switch" role="tablist" aria-label="Profile view">
+      <span class="mode-thumb" aria-hidden="true"></span>
+      <button type="button" role="tab" class="mode-btn" data-mode="student" aria-selected="false"><i class="fa-solid fa-id-card"></i> Student</button>
+      <button type="button" role="tab" class="mode-btn" data-mode="pro" aria-selected="true"><i class="fa-solid fa-briefcase"></i> Professional</button>
+    </div>
+    <div class="mode-pane" data-pane="student" hidden>
     <div class="idc-stage">
       <div class="idc-mount"></div>
       <div class="idc-rig">
         <div class="idc-strap"></div>
-        <div class="idc-clip">
-          <div class="idc-loop"></div>
-          <div class="idc-pinch"></div>
-        </div>
+        <div class="idc-clip"><div class="idc-loop"></div><div class="idc-pinch"></div></div>
         <div class="idc-card">
           <div class="idc-ribbon-clip"><div class="idc-ribbon">FULL-STACK DEV</div></div>
           <div class="idc-card-top">
             <div class="idc-org">Amrita<b>Vishwa Vidyapeetham</b></div>
             <div class="idc-cgpa-pill">7.37<span>CGPA</span></div>
           </div>
-
           <div class="idc-photo-wrap">
             <img src="HEM_PP.jpeg" alt="P Hema Chandra" class="idc-photo-img" />
           </div>
-
-          <div class="idc-name">P Hema <span>Chandra</span></div>
+          <div class="idc-name">Pinjala Hema Chandra</div>
           <div class="idc-role-line">CSE · 3rd Year · AI/ML • Full-Stack</div>
-          <div class="idc-id-row">
-            <span>CB.SC.U4CSE24437</span>
-            <span>2024 – 2028</span>
-          </div>
-          <div class="idc-meta-row">
-            <span>Status: <b>Active</b></span>
-          </div>
+          <div class="idc-id-row"><span>CB.SC.U4CSE24437</span><span>2024 – 2028</span></div>
+          <div class="idc-meta-row"><span>Status: <b>Active</b></span></div>
           <div class="idc-barcode"></div>
         </div>
       </div>
+    </div>
+    </div>
+    <div class="mode-pane" data-pane="pro">
+    <div class="pp-stage">
+      <div class="pp-orbit o1"></div>
+      <div class="pp-orbit o2"></div>
+      <div class="pp-spin"></div>
+      <div class="pp-glow"></div>
+      <div class="pp-ring">
+        <div class="pp-photo">
+          <img src="" alt="Pinjala Hema Chandra — B.Tech CSE student and full-stack developer" width="760" height="760" />
+        </div>
+      </div>
+      <div class="pp-chip c1"><i class="fa-solid fa-graduation-cap"></i><div><b>7.37</b><small>CGPA</small></div></div>
+      <div class="pp-chip c2"><i class="fa-solid fa-code"></i><div><b>8+</b><small>Projects</small></div></div>
+      <div class="pp-chip c3"><i class="fa-solid fa-brain"></i><div><b>AI / ML</b><small>Full-Stack</small></div></div>
+      <div class="pp-caption"><strong>Pinjala Hema <em>Chandra</em></strong><span>CSE · Amrita Vishwa Vidyapeetham</span></div>
+    </div>
     </div>
   </div>
 </section>
@@ -2746,8 +2845,9 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   });
 });
 // Form submit
-document.querySelector('.cf-submit').addEventListener('click', () => {
-  const btn = document.querySelector('.cf-submit');
+const _cf=document.querySelector('.cf-submit');
+if(_cf) _cf.addEventListener('click', () => {
+  const btn = _cf;
   btn.textContent = '✓ Message Sent!';
   btn.style.background = '#16a34a';
   setTimeout(() => {
@@ -2775,5 +2875,31 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
+
+<script>
+(function(){
+  var sw=document.querySelector('.mode-switch'); if(!sw) return;
+  var hero=document.getElementById('home');
+  var copy={
+    student:{badge:'Open to Opportunities · Graduating June 2028',
+      role:'<strong>B.Tech Computer Science</strong> · Amrita Vishwa Vidyapeetham<br>• Full-Stack Developer • AI/ML Enthusiast • Java Developer · Open Source Contributor'},
+    pro:{badge:'Available for Internships &amp; Full-Time Roles · 2028',
+      role:'<strong>Full-Stack Developer</strong> &amp; <strong>AI/ML Engineer</strong> in the making<br>Building reliable, user-focused software with Java, Python &amp; modern web stacks'}
+  };
+  var roleEl=hero.querySelector('.hero-role'), badgeEl=document.getElementById('heroBadgeText');
+  function set(mode,animate){
+    sw.dataset.mode=mode;
+    sw.querySelectorAll('.mode-btn').forEach(function(b){b.setAttribute('aria-selected',b.dataset.mode===mode);});
+    document.querySelectorAll('.mode-pane').forEach(function(p){p.hidden=p.dataset.pane!==mode;});
+    function apply(){roleEl.innerHTML=copy[mode].role;badgeEl.innerHTML=copy[mode].badge;hero.classList.remove('is-swapping');}
+    if(animate){hero.classList.add('is-swapping');setTimeout(apply,220);}else apply();
+    try{localStorage.setItem('profileMode',mode);}catch(e){}
+  }
+  sw.addEventListener('click',function(e){var b=e.target.closest('.mode-btn');if(b&&b.dataset.mode!==sw.dataset.mode)set(b.dataset.mode,true);});
+  var start='pro';
+  try{start=localStorage.getItem('profileMode')||'pro';}catch(e){}
+  set(start==='student'?'student':'pro',false);
+})();
+</script>
 </body>
 </html>
