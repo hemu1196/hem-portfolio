@@ -109,17 +109,32 @@ Centralized in `assets/js/projects-data.js` to eliminate markup repetition and e
      - `netwalk-live.png`
      - `insurance-live.png`
      - `attendance-live.png`
-     - `power-generation-cover.svg` (*Prototype Photo Pending* placeholder)
+     - `power-generation-prototype.jpg` (Genuine Footstep Power Generation prototype photograph)
      - `fixnora-cover.svg` (*Prototype In Development* placeholder)
    - Built-in `onerror` image fallbacks to ensure zero broken image states.
 
 ---
 
-## 📋 5. Pending Content & Future Update Instructions
+## 🛠️ 5. Portfolio V3.1 Incremental Update (December 2026)
 
-- **Hardware Project LinkedIn URLs:** 
-  - When published, add your LinkedIn demonstration post URLs for **Obstacle Detection Vehicle Robot** and **Power Generation System** into `assets/js/projects-data.js` under `linkedinUrl` and set `linkedinPending: false`.
-- **Power Generation Prototype Photograph:**
-  - When the physical prototype photo is ready, place the image in `assets/projects/power-generation-photo.jpg` and update the `image` field in `assets/js/projects-data.js`.
+1. **Autonomous Obstacle Detection & Avoidance Robotic Vehicle (Project #13):**
+   - Updated title, description, key features, and verified hardware/software stack (`Embedded C`, `NodeMCU (ESP8266)`, `HC-SR04 Ultrasonic Sensor`, `Servo Motor`, `Motor Driver`, `DC Motors`).
+   - Replaced pending state with an active **View LinkedIn Demo** button (`target="_blank" rel="noopener noreferrer"`) linking directly to the LinkedIn demonstration media overlay on both the card and detail modal.
+2. **Smart Footstep Power Generation System Using Piezoelectric Sensors (Project #14):**
+   - Updated short card title to **Footstep Power Generation System** and modal title to **Smart Footstep Power Generation System Using Piezoelectric Sensors**.
+   - Replaced placeholder `power-generation-cover.svg` with the genuine hardware prototype photograph (`assets/projects/power-generation-prototype.jpg`, optimized to `1046×1400`, `300 KB`, uncropped).
+   - Added detailed Problem Statement, Proposed Solution, Technical Concepts, Potential Applications, and Learning Outcomes without fabricating unverified efficiency or power metrics.
+   - Activated **View LinkedIn Demo** button on both the card and detail modal with the exact LinkedIn media URL.
+3. **FraudShield & FixNora Title Cleanup:**
+   - Synchronized modal/full titles to **FraudShield – Real-Time Transaction Fraud Detection System** and **FixNora – Doorstep Repair & Service Marketplace** without `(In Development)` in the title text, while keeping the factual `In Development` status badge.
+   - Retained `https://fixnora-web.vercel.app/` (currently returns HTTP 404; `fixnora-cover.svg` retained until live app is deployed).
+4. **Online Resume Verification & Sync:**
+   - Replaced `assets/Pinjala_Hemachandra_Resume_Online.pdf` with the approved 2-page A4 Online Resume (`Pinjala Hemachandra - Resume (Single Page)`) containing 14 clickable links, clean FraudShield and MEDGUARD titles, `Java` and `Python` in Career Objective, `C` in Technical Skills, and `CS Core: DSA, SQL, OOP, DBMS, OS`.
+
+---
+
+## 📋 6. Pending Content & Future Update Instructions
+
+- **FixNora Live Deployment:** `https://fixnora-web.vercel.app/` currently returns HTTP 404; replace `assets/projects/fixnora-cover.svg` with a live application screenshot once FixNora is deployed.
 - **Adding / Modifying Projects in the Future:**
-  - Simply open `assets/js/projects-data.js` and edit the project's metadata object. The HTML dynamically reads from this file, ensuring you never have to copy-paste repetitive card markup.
+  - Open `assets/js/projects-data.js` and edit the project's metadata object. The HTML dynamically reads from this file, ensuring you never have to copy-paste repetitive card markup.

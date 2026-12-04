@@ -1791,7 +1791,7 @@ function renderProjects(filter = 'all') {
         html += `
         <article class="project-card ${isFeatured ? 'card-featured' : ''}" data-id="${p.id}">
           <div class="project-media ${containClass}">
-            <img src="${p.image}" alt="${p.title} application preview" loading="lazy" onerror="this.onerror=null; if('${p.fallbackImage || ''}') this.src='${p.fallbackImage}';">
+            <img src="${p.image}" alt="${p.imageAlt || p.title + ' application preview'}" loading="lazy" onerror="this.onerror=null; if('${p.fallbackImage || ''}') this.src='${p.fallbackImage}';">
             <span class="status-badge ${p.statusClass}">${p.status}</span>
           </div>
           <div class="project-content">
@@ -1827,7 +1827,11 @@ function renderProjects(filter = 'all') {
                   <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
                 </a>
               ` : ''}
-              ${p.linkedinPending ? `
+              ${p.linkedinUrl ? `
+                <a href="${p.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="btn-card btn-card-outline" title="View LinkedIn Demo">
+                  <i class="fa-brands fa-linkedin"></i> View LinkedIn Demo
+                </a>
+              ` : p.linkedinPending ? `
                 <button type="button" class="btn-card btn-card-disabled" title="LinkedIn demonstration link pending verification">
                   <i class="fa-brands fa-linkedin"></i> Demo Link Pending
                 </button>
@@ -1869,7 +1873,7 @@ function openProjectModal(projectId) {
   const body = document.getElementById('modalBody');
   body.innerHTML = `
     <div class="modal-image">
-      <img src="${project.image}" alt="${project.title} screenshot" onerror="this.onerror=null; if('${project.fallbackImage || ''}') this.src='${project.fallbackImage}';">
+      <img src="${project.image}" alt="${project.imageAlt || project.title + ' screenshot'}" onerror="this.onerror=null; if('${project.fallbackImage || ''}') this.src='${project.fallbackImage}';">
     </div>
 
     <div class="modal-section">
@@ -1921,10 +1925,35 @@ function openProjectModal(projectId) {
       </div>
     </div>
 
+    ${project.technicalConcepts && project.technicalConcepts.length ? `
+      <div class="modal-section">
+        <div class="modal-section-title">Technical Concepts</div>
+        <div class="project-tech" style="border:none; padding:0;">
+          ${project.technicalConcepts.map(c => `<span class="tech-tag">${c}</span>`).join('')}
+        </div>
+      </div>
+    ` : ''}
+
+    ${project.potentialApplications && project.potentialApplications.length ? `
+      <div class="modal-section">
+        <div class="modal-section-title">Potential Applications</div>
+        <ul style="padding-left: 20px; font-size: 14px; line-height: 1.8; color: var(--text);">
+          ${project.potentialApplications.map(a => `<li>${a}</li>`).join('')}
+        </ul>
+      </div>
+    ` : ''}
+
     ${project.details?.challenges ? `
       <div class="modal-section">
         <div class="modal-section-title">Engineering Challenges &amp; Lessons</div>
         <p class="modal-text">${project.details.challenges}</p>
+      </div>
+    ` : ''}
+
+    ${project.details?.learningOutcomes ? `
+      <div class="modal-section">
+        <div class="modal-section-title">Learning Outcomes</div>
+        <p class="modal-text">${project.details.learningOutcomes}</p>
       </div>
     ` : ''}
 
@@ -1937,6 +1966,11 @@ function openProjectModal(projectId) {
       ${project.liveUrl ? `
         <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
           <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Application
+        </a>
+      ` : ''}
+      ${project.linkedinUrl ? `
+        <a href="${project.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+          <i class="fa-brands fa-linkedin"></i> View LinkedIn Demo
         </a>
       ` : ''}
       <button type="button" class="btn btn-outline" onclick="closeProjectModal()">Close</button>
