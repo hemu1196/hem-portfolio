@@ -16,7 +16,7 @@
   - Preserved the dual **Professional** (default glowing orbit portrait) and **Student** (lanyard ID card) toggle.
   - Removed student registration numbers and barcode from the student ID card to protect personal identifiers.
   - Replaced inflated/unsupported visitor counters and arbitrary stats with **3 verified metrics**:
-    - **7.37/10** — CGPA
+    - **7.46/10** — CGPA (5th Semester Completed)
     - **2** — Internships
     - **14** — Selected Projects
 - **Navigation:**
@@ -32,7 +32,7 @@
    - Updated with authentic first-person undergraduate text highlighting foundational knowledge in Java, Python, DSA, OOP, DBMS, and OS.
    - Compact details box with location (Srikalahasti, AP), university, degree, graduation (2028), languages (English, Telugu, Tamil), and verified email (`hemachandra1196@gmail.com`).
 2. **Education (Clean Separated Timeline):**
-   - **B.Tech CSE (2024–2028)**, Amrita Vishwa Vidyapeetham, Coimbatore | CGPA: 7.37/10 | CS Core: `DSA, SQL, OOP, DBMS, OS`.
+   - **B.Tech CSE (2024–2028)**, Amrita Vishwa Vidyapeetham, Coimbatore | CGPA: 7.46/10 (5th Semester Completed) | CS Core: `DSA, SQL, OOP, DBMS, OS`.
    - **Class XII MPC (2022–2024)**, MGM Junior College, Srikalahasti | 96.0%.
    - **Class X SSC (2021–2022)**, MGM Educational Institutions, Srikalahasti | 97.5% | Top Rank Holder.
 3. **Internships & Experience:**
