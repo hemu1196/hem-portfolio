@@ -356,17 +356,17 @@ const projectsData = [
     }
   },
 
-  // ─── GROUP C: ACADEMIC PROGRAMMING PROJECTS (11–12) ───────────────────
+  // ─── GROUP C: PROGRAMMING PROJECTS (11–12) ────────────────────────────
   {
     id: "university-system",
     order: 11,
     title: "University Management System",
     fullTitle: "University Management System (Academic Nexus)",
-    category: "Academic Programming · Enterprise Java",
+    category: "Programming · Java",
     group: "academic",
-    groupName: "Programming Projects",
+    groupName: "Group C — Programming Projects",
     filterCategories: ["all", "academic", "java-dsa"],
-    status: "Academic Project",
+    status: "Project",
     statusClass: "status-academic",
     description: "A Java-based academic management application developed to practice object-oriented programming, modular software design, business logic, and role-based academic operations.",
     lead: "Clean layered architecture demonstrating enterprise OOP principles in Java.",
@@ -395,11 +395,11 @@ const projectsData = [
     order: 12,
     title: "Hotel Management System",
     fullTitle: "Hotel Management System (StayEase)",
-    category: "Academic Programming · Python Core",
+    category: "Programming · Python",
     group: "academic",
-    groupName: "Programming Projects",
+    groupName: "Group C — Programming Projects",
     filterCategories: ["all", "academic"],
-    status: "Academic Project",
+    status: "Project",
     statusClass: "status-academic",
     description: "A Python-based academic programming project supporting room reservations, customer management, billing, record storage, and invoice generation.",
     lead: "Robust Python CLI reservation system with persistent CSV storage and automated PDF invoicing.",
