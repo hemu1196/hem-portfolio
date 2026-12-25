@@ -762,6 +762,26 @@ section { padding: 90px 40px; position: relative; }
   font-weight: 700; font-size: 15px; transition: all 0.25s;
 }
 .contact-email-btn:hover { background: var(--gold2); transform: translateY(-2px); }
+.contact-fallbacks {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;
+}
+.contact-fallback-btn {
+  flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 14px; border-radius: var(--r-sm);
+  background: rgba(250,247,242,0.06); border: 1px solid rgba(250,247,242,0.16);
+  color: var(--ivory); font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: all 0.2s;
+}
+.contact-fallback-btn:hover {
+  background: rgba(250,247,242,0.12); border-color: rgba(201,146,58,0.45); color: var(--gold2);
+}
+.copy-feedback {
+  margin-top: 10px; min-height: 18px; font-size: 12px; font-weight: 600;
+  color: #4ade80; opacity: 0; transition: opacity 0.2s;
+}
+.copy-feedback.visible { opacity: 1; }
+.copy-feedback.error { color: var(--gold2); }
 
 /* ══════════ FOOTER ══════════ */
 footer {
@@ -1632,10 +1652,22 @@ footer {
         <p>
           I am actively preparing for software engineering roles and campus opportunities. Whether you have an internship position, a collaborative open-source idea, or simply want to connect, my inbox is always open.
         </p>
-        <a href="mailto:hemachandra1196@gmail.com?subject=Software%20Engineering%20Opportunity%20-%20Let's%20Connect" class="contact-email-btn">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hemachandra1196@gmail.com" target="_blank" rel="noopener noreferrer" class="contact-email-btn" id="sendEmailBtn" aria-label="Compose email to hemachandra1196@gmail.com in Gmail">
           <span>Send Me an Email</span>
           <span>↗</span>
         </a>
+
+        <div class="contact-fallbacks" role="group" aria-label="Additional email options">
+          <button type="button" class="contact-fallback-btn" id="copyEmailBtn" onclick="copyEmailAddress()">
+            <i class="fa-regular fa-copy" aria-hidden="true"></i>
+            <span>Copy Email Address</span>
+          </button>
+          <a href="mailto:hemachandra1196@gmail.com" class="contact-fallback-btn" aria-label="Open default email app for hemachandra1196@gmail.com">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <span>Open Mail App</span>
+          </a>
+        </div>
+        <div class="copy-feedback" id="copyEmailFeedback" role="status" aria-live="polite"></div>
 
         <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(250,247,242,0.12); display:flex; justify-content:space-between; align-items:center;">
           <div style="font-size:12px; color:rgba(250,247,242,0.6);">Available for 2026–27 Internships</div>
@@ -2031,6 +2063,54 @@ document.addEventListener('DOMContentLoaded', () => {
 // Fallback in case DOMContentLoaded already fired
 if (document.readyState === 'interactive' || document.readyState === 'complete') {
   renderProjects('all');
+}
+
+// 9. Copy Email Address with Clipboard API + Graceful Fallback
+let copyFeedbackTimer = null;
+async function copyEmailAddress() {
+  const email = 'hemachandra1196@gmail.com';
+  const feedbackEl = document.getElementById('copyEmailFeedback');
+  let copied = false;
+
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(email);
+      copied = true;
+    } catch (err) {
+      copied = false;
+    }
+  }
+
+  if (!copied) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      copied = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (err) {
+      copied = false;
+    }
+  }
+
+  if (feedbackEl) {
+    clearTimeout(copyFeedbackTimer);
+    feedbackEl.classList.remove('error');
+    if (copied) {
+      feedbackEl.textContent = 'Email address copied!';
+    } else {
+      feedbackEl.textContent = 'Copy unavailable — email: ' + email;
+      feedbackEl.classList.add('error');
+    }
+    feedbackEl.classList.add('visible');
+    copyFeedbackTimer = setTimeout(() => {
+      feedbackEl.classList.remove('visible');
+    }, 3000);
+  }
 }
 </script>
 </body>
