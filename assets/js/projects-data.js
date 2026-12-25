@@ -92,8 +92,8 @@ const projectsData = [
     group: "featured",
     groupName: "Group A — Featured Projects",
     filterCategories: ["all", "featured", "java-dsa"],
-    status: "In Development",
-    statusClass: "status-dev",
+    status: "Deployed",
+    statusClass: "status-deployed",
     description: "A financial transaction risk analysis application designed to identify potentially suspicious activities through synthetic transaction monitoring, Java-based algorithms, and explainable risk scoring.",
     lead: "High-throughput algorithmic transaction evaluation using classic computer science data structures.",
     highlights: [

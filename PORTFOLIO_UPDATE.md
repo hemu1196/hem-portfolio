@@ -66,7 +66,7 @@ Centralized in `assets/js/projects-data.js` to eliminate markup repetition and e
 |---|---|---|---|---|---|
 | **01** | Group A (Featured) | **LifeLink** | Full-Stack · Healthcare | Deployed | [Live Demo](https://lifelink-theta-sand.vercel.app/) |
 | **02** | Group A (Featured) | **Agentic AI Safety Monitoring** | AI/ML · Computer Vision · Twin | Internship Project | [Live Demo](https://agentic-ai-safety-monitoring.vercel.app/) |
-| **03** | Group A (Featured) | **FraudShield** | Java · DSA · FinTech | In Development | [Live Console](https://fraudshield-topaz.vercel.app/login) |
+| **03** | Group A (Featured) | **FraudShield** | Java · DSA · FinTech | Deployed | [Live Console](https://fraudshield-topaz.vercel.app/login) |
 | **04** | Group A (Featured) | **MEDGUARD** | Mobile & Web · Healthcare | Deployed | [Live App](https://medguard-bice.vercel.app/#/login) |
 | **05** | Group B (Software) | **FixNora** | Mobile & Web · Service Utility | In Development | *In Development* |
 | **06** | Group B (Software) | **EventHub** | Full-Stack · Event Ticketing | Deployed | [Live Demo](https://event-hub-eight-tau.vercel.app/) |
@@ -126,7 +126,7 @@ Centralized in `assets/js/projects-data.js` to eliminate markup repetition and e
    - Added detailed Problem Statement, Proposed Solution, Technical Concepts, Potential Applications, and Learning Outcomes without fabricating unverified efficiency or power metrics.
    - Activated **View LinkedIn Demo** button on both the card and detail modal with the exact LinkedIn media URL.
 3. **FraudShield & FixNora Title Cleanup:**
-   - Synchronized modal/full titles to **FraudShield – Real-Time Transaction Fraud Detection System** and **FixNora – Doorstep Repair & Service Marketplace** without `(In Development)` in the title text, while keeping the factual `In Development` status badge.
+   - Synchronized modal/full titles to **FraudShield – Real-Time Transaction Fraud Detection System** and **FixNora – Doorstep Repair & Service Marketplace** without `(In Development)` in the title text, while keeping FixNora's `In Development` status badge (FraudShield updated to `Deployed`).
    - Retained `https://fixnora-web.vercel.app/` (currently returns HTTP 404; `fixnora-cover.svg` retained until live app is deployed).
 4. **Online Resume Verification & Sync:**
    - Replaced `assets/Pinjala_Hemachandra_Resume_Online.pdf` with the approved 2-page A4 Online Resume (`Pinjala Hemachandra - Resume (Single Page)`) containing 14 clickable links, clean FraudShield and MEDGUARD titles, `Java` and `Python` in Career Objective, `C` in Technical Skills, and `CS Core: DSA, SQL, OOP, DBMS, OS`.
